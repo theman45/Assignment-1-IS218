@@ -1,0 +1,41 @@
+Assignment 1 – Virtual Environments & Package Management
+Name: Daniel Kinatukara
+
+[1] Virtual environment activation
+> (venv) prompt + `python --version` + `pip --version`
+
+[2] Package installation
+> `pip install pytest pylint`
+> `pip list` (showing pytest & pylint)
+
+[3] Running tests
+> `python -m pytest`
+> Output: 2 passed
+
+[4] Creating & using requirements.txt
+> `pip freeze > requirements.txt`
+> `Get-Content requirements.txt`
+> `pip install -r requirements.txt` (success)
+
+Self-Assessment
+1) Why venvs matter:
+   - Isolate dependencies per project; avoid version conflicts and “dependency hell”.
+
+2) `pip install package` vs `pip install -r requirements.txt`:
+   - Install one package vs install a full, pinned environment from a manifest.
+
+3) Version spec for pytest ≥7,<8:
+   - `pytest>=7.0.0,<8.0.0`
+
+4) Two projects need different versions of the same lib:
+   - Use separate virtual environments; each locks its own versions.
+
+5) OS differences (Windows/macOS/Linux/WSL2):
+   - Same concept; activation commands/paths differ:
+     - Windows PowerShell: .\venv\Scripts\Activate.ps1
+     - macOS/Linux/WSL: source venv/bin/activate
+
+6) Packaging evolution:
+   - Global installs → virtualenv → built-in venv
+   - setup.py/requirements → modern pyproject + reproducible installs
+   - Solves conflicts, improves portability & CI.
